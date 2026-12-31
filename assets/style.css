@@ -145,7 +145,8 @@ a{color:inherit}
 .w-naura em{font-style:normal; color:var(--yellow); text-shadow:.045em .045em 0 var(--pink), .09em .09em 0 var(--navy)}
 
 .hero-stage{position:relative; z-index:2; width:min(340px,72vw); margin:-.6rem auto 0}
-.hero-naura{width:100%; animation:bob 4s ease-in-out infinite; filter:drop-shadow(0 10px 0 rgba(38,33,92,.14))}
+.hero-naura{width:100%; filter:drop-shadow(0 10px 0 rgba(38,33,92,.14))}
+.naura-rig svg{width:100%; height:auto; display:block; overflow:visible}
 .hero-shadow{
   display:block; width:64%; height:26px; margin:-8px auto 0; border-radius:50%;
   background:rgba(23,20,46,.22); filter:blur(3px);
@@ -417,7 +418,7 @@ a{color:inherit}
   background:radial-gradient(circle,#fff7e6 0 52%,var(--yellow) 53% 66%,transparent 67%);
   opacity:.9; z-index:-1;
 }
-.profile-naura{width:100%; animation:bob 4.4s ease-in-out infinite; filter:drop-shadow(0 12px 0 rgba(38,33,92,.15))}
+.profile-naura{width:100%; filter:drop-shadow(0 12px 0 rgba(38,33,92,.15))}
 .stage-plate{
   margin-top:.4rem; background:var(--navy); color:var(--cream);
   border:3px solid var(--navy); border-radius:18px; padding:.7rem 1rem;
