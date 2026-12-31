@@ -1,4 +1,4 @@
-/* naura-rig phase3 idle-blink (phase2 character-rig, phase1 layered-assets)
+/* naura-rig phase4 expressions (phase3 idle-blink, phase2 character-rig, phase1 layered-assets)
    Naura Semenit — aset karakter berlapis untuk rig 2D.
    Setiap bagian tubuh adalah grup SVG terpisah dengan pivot sendiri:
    head, hair, pigtail kiri/kanan (+ikat kuning), torso/hoodie ikon jam,
@@ -136,6 +136,41 @@
     return 'translate(' + cx + ' ' + cy + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) +
            ') translate(' + (-cx) + ' ' + (-cy) + ')';
   }
+
+  /* ── Ekspresi: offset fitur wajah (mata/alis/mulut/pipi/pupil).
+       Transisi dihaluskan mesin animasi; identitas wajah tetap sama. ── */
+  var EXPRESSIONS = {
+    neutral: {},
+    happy: {
+      browLeftY: -2.5, browRightY: -2.5, eyeWide: 0.94, pupilY: -0.5, cheek: 1,
+      mouth: { x1: 99, y1: 113, cx: 120, cy: 138, x2: 141, y2: 113 }
+    },
+    surprised: {
+      browLeftY: -6, browRightY: -6, eyeWide: 1.24, pupilY: -1, cheek: 0.45, mouthO: 0.95,
+      mouth: { x1: 112, y1: 120, cx: 120, cy: 124, x2: 128, y2: 120 }
+    },
+    sad: {
+      browLeftY: -1, browRightY: -1, browLeftTilt: -15, browRightTilt: 15,
+      eyeWide: 0.9, pupilY: 1.6, cheek: 0.3, headY: 2.5,
+      mouth: { x1: 105, y1: 124, cx: 120, cy: 109, x2: 135, y2: 124 }
+    },
+    curious: {
+      browLeftY: -5.5, browRightY: 1, browRightTilt: 6, eyeWide: 1.06,
+      pupilX: 2.3, pupilY: -0.4, cheek: 0.8, headTilt: 3,
+      mouth: { x1: 107, y1: 119, cx: 124, cy: 127, x2: 139, y2: 113 }
+    },
+    scared: {
+      browLeftY: -5, browRightY: -5, browLeftTilt: -13, browRightTilt: 13,
+      eyeWide: 1.2, pupilY: -1.2, cheek: 0.2, mouthO: 0.55, headY: -1.5,
+      armLeft: 9, armRight: -9, forearmLeft: 16, forearmRight: -16,
+      mouth: { x1: 110, y1: 122, cx: 120, cy: 117, x2: 130, y2: 122 }
+    },
+    thinking: {
+      browLeftY: 2, browLeftTilt: 9, browRightY: -3.5, eyeWide: 0.95,
+      pupilX: -2.5, pupilY: -1.7, cheek: 0.65, headTilt: -2.5,
+      mouth: { x1: 109, y1: 121, cx: 122, cy: 119, x2: 135, y2: 117 }
+    }
+  };
 
   function createController(el) {
     var parts = {};
@@ -301,11 +336,35 @@
         state.visible = entries[0].isIntersecting;
       }, { threshold: 0.05 }).observe(el);
     }
+    /* state machine ekspresi: satu ekspresi aktif, tidak bertabrakan */
+    var expressionTimer = 0;
+    function setExpression(name, holdMs) {
+      if (!EXPRESSIONS.hasOwnProperty(name)) name = 'neutral';
+      state.expression = EXPRESSIONS[name];
+      state.expressionName = name;
+      el.setAttribute('data-expression', name);
+      clearTimeout(expressionTimer);
+      if (holdMs) {
+        expressionTimer = setTimeout(function () { setExpression('neutral'); }, holdMs);
+      }
+      if (reduced) { /* tanpa animasi: terapkan ekspresi seketika */
+        var target = JSON.parse(JSON.stringify(REST));
+        Object.keys(state.expression).forEach(function (k) {
+          if (k === 'mouth') Object.assign(target.mouth, state.expression.mouth);
+          else if (['eyeWide', 'cheek', 'mouthO'].indexOf(k) >= 0) target[k] = state.expression[k];
+          else target[k] += state.expression[k];
+        });
+        Object.assign(pose, target); apply();
+      }
+      return name;
+    }
     apply();
     start();
     return {
       el: el, svg: el.querySelector('svg'), parts: parts, pose: pose,
       setPose: setPose, apply: apply, start: start, stop: stop,
+      setExpression: setExpression,
+      getExpression: function () { return state.expressionName || 'neutral'; },
       _state: state, reducedMotion: reduced
     };
   }
@@ -326,5 +385,8 @@
     document.addEventListener('DOMContentLoaded', mountAll);
   } else { mountAll(); }
 
-  window.NauraRig = { mount: mount, instances: instances, svgMarkup: svgMarkup };
+  window.NauraRig = {
+    mount: mount, instances: instances, svgMarkup: svgMarkup,
+    expressions: Object.keys(EXPRESSIONS)
+  };
 })();
