@@ -1,4 +1,4 @@
-/* naura-rig phase4 expressions (phase3 idle-blink, phase2 character-rig, phase1 layered-assets)
+/* naura-rig phase5 interactive-gestures (phase4 expressions, phase3 idle-blink, phase2 character-rig, phase1 layered-assets)
    Naura Semenit — aset karakter berlapis untuk rig 2D.
    Setiap bagian tubuh adalah grup SVG terpisah dengan pivot sendiri:
    head, hair, pigtail kiri/kanan (+ikat kuning), torso/hoodie ikon jam,
@@ -28,6 +28,15 @@
         /* torso: pivot pinggang; lengan & kepala anak torso agar ikut napas */
         '<g data-part="torso" data-pivot="120 254">' +
 
+          /* hoodie pink ikon jam */
+          '<g data-part="body">' +
+            '<path d="M70 148h100l10 96q1 14-14 14H74q-15 0-14-14z" fill="' + PINK + '" stroke="' + NAVY + '" stroke-width="6"/>' +
+            '<path d="M96 148q24 18 48 0l-6 22H102z" fill="' + PINK_SOFT + '"/>' +
+            '<path d="M92 236h56l-4 18H96z" fill="' + PINK_SOFT + '" opacity=".55"/>' +
+            '<circle cx="120" cy="204" r="27" fill="' + CREAM + '" stroke="' + NAVY + '" stroke-width="6"/>' +
+            '<path d="M120 186v18l13 9" fill="none" stroke="' + NAVY + '" stroke-width="6" stroke-linecap="round"/>' +
+          '</g>' +
+
           /* lengan kiri: bahu -> siku -> tangan */
           '<g data-part="arm-left" data-pivot="74 164" transform="rotate(17 74 164)">' +
             '<rect x="59" y="156" width="30" height="56" rx="15" fill="' + PINK + '" stroke="' + NAVY + '" stroke-width="6"/>' +
@@ -50,15 +59,6 @@
                 '<circle cx="166" cy="252" r="13" fill="' + SKIN + '" stroke="' + NAVY + '" stroke-width="6"/>' +
               '</g>' +
             '</g>' +
-          '</g>' +
-
-          /* hoodie pink ikon jam */
-          '<g data-part="body">' +
-            '<path d="M70 148h100l10 96q1 14-14 14H74q-15 0-14-14z" fill="' + PINK + '" stroke="' + NAVY + '" stroke-width="6"/>' +
-            '<path d="M96 148q24 18 48 0l-6 22H102z" fill="' + PINK_SOFT + '"/>' +
-            '<path d="M92 236h56l-4 18H96z" fill="' + PINK_SOFT + '" opacity=".55"/>' +
-            '<circle cx="120" cy="204" r="27" fill="' + CREAM + '" stroke="' + NAVY + '" stroke-width="6"/>' +
-            '<path d="M120 186v18l13 9" fill="none" stroke="' + NAVY + '" stroke-width="6" stroke-linecap="round"/>' +
           '</g>' +
 
           /* kepala: pivot leher; kuncir & wajah anak kepala */
@@ -358,12 +358,107 @@
       }
       return name;
     }
+    /* ── Gestur interaktif: timeline keyframe dengan anticipation,
+       follow-through, dan timing berbeda tiap bagian tubuh. ── */
+    function smooth(a, b, x) {
+      var p = Math.min(1, Math.max(0, (x - a) / (b - a)));
+      return p * p * (3 - 2 * p);
+    }
+    function track(p, keys) { /* interpolasi keyframe [waktu, nilai] */
+      for (var i = 1; i < keys.length; i++) {
+        if (p <= keys[i][0]) {
+          var a = keys[i - 1], b = keys[i];
+          return a[1] + (b[1] - a[1]) * smooth(a[0], b[0], p);
+        }
+      }
+      return keys[keys.length - 1][1];
+    }
+    var GESTURES = {
+      wave: { duration: 2500, expression: 'happy', offsets: function (p) {
+        var raised = track(p, [[0, 0], [0.14, 14], [0.34, -124], [0.82, -124], [1, 0]]);
+        var waving = smooth(0.34, 0.45, p) * (1 - smooth(0.78, 0.9, p));
+        return {
+          armRight: raised,
+          forearmRight: track(p, [[0, 0], [0.14, 8], [0.34, -18], [0.82, -18], [1, 0]]) +
+            Math.sin(p * Math.PI * 7) * 26 * waving,
+          handRight: Math.sin(p * Math.PI * 7 - 0.7) * 20 * waving, /* tangan menyusul */
+          headTilt: track(p, [[0, 0], [0.3, -5], [0.8, -5], [1, 0]]),
+          armLeft: track(p, [[0, 0], [0.3, 7], [1, 0]])
+        };
+      } },
+      happy: { duration: 1700, expression: 'happy', offsets: function (p) {
+        var up = track(p, [[0, 0], [0.16, -12], [0.38, 118], [0.8, 118], [1, 0]]);
+        var hop = Math.abs(Math.sin(p * Math.PI * 3)) * smooth(0.3, 0.45, p) * (1 - smooth(0.8, 1, p));
+        return {
+          armLeft: up, armRight: -up,
+          forearmLeft: Math.sin(p * Math.PI * 6) * 16 * smooth(0.35, 0.5, p),
+          forearmRight: Math.sin(p * Math.PI * 6 + 1.1) * -16 * smooth(0.35, 0.5, p),
+          headY: -hop * 7, torsoTilt: Math.sin(p * Math.PI * 3) * 2.4,
+          legLeft: hop * 4, legRight: -hop * 4
+        };
+      } },
+      thinking: { duration: 2800, expression: 'thinking', offsets: function (p) {
+        return {
+          headTilt: track(p, [[0, 0], [0.25, -7], [0.82, -7], [1, 0]]),
+          headX: track(p, [[0, 0], [0.25, 3], [0.82, 3], [1, 0]]),
+          armRight: track(p, [[0, 0], [0.3, -8], [0.82, -8], [1, 0]]),
+          forearmRight: track(p, [[0, 0], [0.18, -10], [0.42, 162], [0.82, 162], [1, 0]]),
+          handRight: track(p, [[0, 0], [0.42, -24], [0.82, -24], [1, 0]]),
+          armLeft: track(p, [[0, 0], [0.3, -14], [0.82, -14], [1, 0]]),
+          forearmLeft: track(p, [[0, 0], [0.3, -38], [0.82, -38], [1, 0]])
+        };
+      } },
+      react: { duration: 1100, expression: 'surprised', offsets: function (p) {
+        var flinch = track(p, [[0, 0], [0.18, 1], [0.55, 0.55], [1, 0]]);
+        return {
+          headY: -flinch * 5, headTilt: flinch * 4,
+          armLeft: flinch * 42, armRight: -flinch * 42,
+          forearmLeft: flinch * 30, forearmRight: -flinch * 30,
+          torsoTilt: -flinch * 2
+        };
+      } }
+    };
+    var gestureTimer = 0;
+    function playGesture(name) {
+      var g = GESTURES[name];
+      if (!g) return Promise.resolve(false);
+      setExpression(g.expression);
+      if (reduced) {
+        return new Promise(function (resolve) {
+          setTimeout(function () { setExpression('neutral'); resolve(true); }, 900);
+        });
+      }
+      var started = performance.now();
+      state.gesture = {
+        name: name,
+        offsets: function (t, now) {
+          var p = (now - started) / g.duration;
+          if (p >= 1) return {};
+          return g.offsets(p);
+        }
+      };
+      el.setAttribute('data-gesture', name);
+      clearTimeout(gestureTimer);
+      return new Promise(function (resolve) {
+        gestureTimer = setTimeout(function () {
+          state.gesture = null;
+          el.removeAttribute('data-gesture');
+          setExpression('neutral');
+          resolve(true);
+        }, g.duration + 60);
+      });
+    }
+    /* klik Naura: gestur bergiliran */
+    var clickCycle = ['wave', 'happy', 'thinking', 'react'], clickIdx = 0;
+    el.addEventListener('click', function () {
+      playGesture(clickCycle[clickIdx++ % clickCycle.length]);
+    });
     apply();
     start();
     return {
       el: el, svg: el.querySelector('svg'), parts: parts, pose: pose,
       setPose: setPose, apply: apply, start: start, stop: stop,
-      setExpression: setExpression,
+      setExpression: setExpression, playGesture: playGesture,
       getExpression: function () { return state.expressionName || 'neutral'; },
       _state: state, reducedMotion: reduced
     };
