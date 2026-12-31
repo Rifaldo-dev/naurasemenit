@@ -9,308 +9,397 @@
 <meta property="og:title" content="Naura Semenit — Halo, aku Naura!">
 <meta property="og:description" content="Cerita animasi random, cuma semenit. Di sini Naura menulis catatan aktivitasnya dan mengumpulkan semua episodenya.">
 <meta property="og:locale" content="id_ID">
-<meta name="theme-color" content="#79c7f2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='8' width='36' height='32' rx='6' fill='%23ffd9a3' stroke='%231b1b2f' stroke-width='4'/%3E%3Ccircle cx='12' cy='20' r='8' fill='%235b3a29' stroke='%231b1b2f' stroke-width='4'/%3E%3Ccircle cx='52' cy='20' r='8' fill='%235b3a29' stroke='%231b1b2f' stroke-width='4'/%3E%3Crect x='18' y='42' width='28' height='16' rx='4' fill='%23ff5d8f' stroke='%231b1b2f' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#a8dcff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='8' width='36' height='32' rx='6' fill='%23ffd9a3' stroke='%2326215c' stroke-width='4'/%3E%3Ccircle cx='12' cy='20' r='8' fill='%235b3a29' stroke='%2326215c' stroke-width='4'/%3E%3Ccircle cx='52' cy='20' r='8' fill='%235b3a29' stroke='%2326215c' stroke-width='4'/%3E%3Crect x='18' y='42' width='28' height='16' rx='4' fill='%23ff5d8f' stroke='%2326215c' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="topbar">
-  <a class="brand" href="#atas" aria-label="Naura Semenit, kembali ke atas">
-    <span class="brand-block" aria-hidden="true"></span>
-    Naura&nbsp;Semenit
-  </a>
-  <nav class="topnav" aria-label="Navigasi utama">
-    <a href="#blog">Blog</a>
-    <a href="#episode">Episode</a>
-    <a href="#tentang">Tentang</a>
-    <a class="topnav-ig" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Instagram</a>
-  </nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#atas" aria-label="Naura Semenit, kembali ke atas">
+      <svg class="brand-face" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="10" cy="22" r="9" fill="#5b3a29" stroke="#26215c" stroke-width="3.5"/>
+        <circle cx="54" cy="22" r="9" fill="#5b3a29" stroke="#26215c" stroke-width="3.5"/>
+        <rect x="15" y="8" width="34" height="34" rx="7" fill="#ffd9a3" stroke="#26215c" stroke-width="3.5"/>
+        <path d="M15 24 L15 15 Q15 8 22 8 L42 8 Q49 8 49 15 L49 24 Q40 16 32 22 Q24 16 15 24Z" fill="#5b3a29"/>
+        <circle cx="26" cy="29" r="2.6" fill="#26215c"/><circle cx="38" cy="29" r="2.6" fill="#26215c"/>
+        <path d="M27 35 Q32 39 37 35" fill="none" stroke="#26215c" stroke-width="3" stroke-linecap="round"/>
+        <rect x="19" y="44" width="26" height="14" rx="4" fill="#ff5d8f" stroke="#26215c" stroke-width="3.5"/>
+        <circle cx="32" cy="51" r="4" fill="#fff" stroke="#26215c" stroke-width="2.5"/>
+      </svg>
+      <span class="brand-text">Naura<em>Semenit</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a href="#blog" data-nav="blog">Blog</a>
+      <a href="#episode" data-nav="episode">Episode</a>
+      <a href="#tentang" data-nav="tentang">Tentang</a>
+      <a class="nav-ig" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.6" fill="currentColor"/></svg>
+        Instagram
+      </a>
+    </nav>
+  </div>
 </header>
 
 <main id="atas">
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="judul-hero">
-    <div class="hero-text">
-      <p class="badge">Video baru tiap hari</p>
-      <h1 id="judul-hero">Halo, aku Naura!</h1>
-      <p class="hero-sub">
-        Aku bercerita lewat animasi, <strong>cuma semenit</strong> per episode.
-        Kadang bayanganku terlambat lima detik, kadang ada yang mengetuk pintu
-        tiga kali dan jangan dijawab. Di website ini aku menulis catatan
-        aktivitas harianku — tidak cuma di Instagram.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-pink" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">
-          Tonton di Instagram
-        </a>
-        <a class="btn btn-white" href="#blog">Baca blogku</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>Video baru tiap hari</p>
+        <h1 id="judul-hero">Halo, aku
+          <span class="hero-name">Naura!<svg class="squiggle" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q 30 2 55 8 T 110 8 T 165 8 T 217 7" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/></svg></span>
+        </h1>
+        <p class="hero-sub">
+          Aku bercerita lewat animasi, <strong>cuma semenit</strong> per episode.
+          Kadang bayanganku terlambat lima detik, kadang ada yang mengetuk pintu
+          tiga kali dan jangan dijawab. Di website ini aku menulis catatan
+          aktivitas harianku — tidak cuma di Instagram.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-pink" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Tonton di Instagram</a>
+          <a class="btn btn-paper" href="#blog">Baca blogku</a>
+        </div>
+        <ul class="hero-stats" aria-label="Naura Semenit dalam angka">
+          <li><strong>5</strong><span>episode tayang</span></li>
+          <li><strong>60</strong><span>detik per cerita</span></li>
+          <li><strong>1</strong><span>Naura, selalu sama</span></li>
+        </ul>
       </div>
-      <p class="hero-note">Tiap episode cerita baru yang berdiri sendiri. Yang tetap cuma aku, kuncir dua, dan hoodie pink-ku.</p>
-    </div>
 
-    <div class="hero-stage" aria-hidden="true">
-      <div class="sun"></div>
-      <svg class="naura" viewBox="0 0 300 360" role="img" aria-label="Naura melambai">
-        <!-- bayangan tanah -->
-        <ellipse cx="150" cy="338" rx="86" ry="14" fill="#000" opacity="0.18"/>
-        <!-- kaki -->
-        <rect x="112" y="272" width="30" height="58" rx="7" fill="#3a6fd8" stroke="#1b1b2f" stroke-width="5"/>
-        <rect x="158" y="272" width="30" height="58" rx="7" fill="#3a6fd8" stroke="#1b1b2f" stroke-width="5"/>
-        <rect x="104" y="322" width="44" height="16" rx="6" fill="#ffffff" stroke="#1b1b2f" stroke-width="5"/>
-        <rect x="152" y="322" width="44" height="16" rx="6" fill="#ffffff" stroke="#1b1b2f" stroke-width="5"/>
-        <!-- lengan kiri -->
-        <g class="arm arm-left">
-          <rect x="62" y="196" width="26" height="74" rx="10" fill="#ff5d8f" stroke="#1b1b2f" stroke-width="5"/>
-          <rect x="60" y="262" width="30" height="28" rx="9" fill="#ffd9a3" stroke="#1b1b2f" stroke-width="5"/>
-        </g>
-        <!-- badan hoodie -->
-        <rect x="92" y="188" width="116" height="96" rx="14" fill="#ff5d8f" stroke="#1b1b2f" stroke-width="5"/>
-        <rect x="122" y="252" width="56" height="24" rx="8" fill="#e84a7d" stroke="#1b1b2f" stroke-width="4"/>
-        <!-- ikon jam di hoodie -->
-        <circle cx="150" cy="226" r="21" fill="#ffffff" stroke="#1b1b2f" stroke-width="5"/>
-        <line x1="150" y1="226" x2="150" y2="212" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="226" x2="161" y2="231" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="150" cy="226" r="3.5" fill="#ff5d8f"/>
-        <!-- lengan kanan melambai -->
-        <g class="arm arm-wave">
-          <rect x="212" y="128" width="26" height="78" rx="10" fill="#ff5d8f" stroke="#1b1b2f" stroke-width="5"/>
-          <rect x="208" y="98" width="34" height="36" rx="10" fill="#ffd9a3" stroke="#1b1b2f" stroke-width="5"/>
-        </g>
-        <!-- kuncir -->
-        <circle cx="66" cy="104" r="30" fill="#5b3a29" stroke="#1b1b2f" stroke-width="5"/>
-        <circle cx="234" cy="104" r="30" fill="#5b3a29" stroke="#1b1b2f" stroke-width="5"/>
-        <circle cx="88" cy="82" r="10" fill="#ffd23f" stroke="#1b1b2f" stroke-width="4"/>
-        <circle cx="212" cy="82" r="10" fill="#ffd23f" stroke="#1b1b2f" stroke-width="4"/>
-        <!-- kepala blocky -->
-        <rect x="84" y="52" width="132" height="126" rx="16" fill="#ffd9a3" stroke="#1b1b2f" stroke-width="5"/>
-        <!-- poni -->
-        <path d="M84 96 L84 68 Q84 52 100 52 L200 52 Q216 52 216 68 L216 96 Q188 76 164 92 Q150 80 132 92 Q106 76 84 96 Z"
-              fill="#5b3a29" stroke="#1b1b2f" stroke-width="5" stroke-linejoin="round"/>
-        <!-- wajah -->
-        <circle cx="122" cy="122" r="7" fill="#1b1b2f"/>
-        <circle cx="178" cy="122" r="7" fill="#1b1b2f"/>
-        <circle cx="124.5" cy="119.5" r="2.4" fill="#fff"/>
-        <circle cx="180.5" cy="119.5" r="2.4" fill="#fff"/>
-        <path d="M132 144 Q150 160 168 144" fill="none" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="104" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
-        <ellipse cx="196" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
-      </svg>
-      <div class="ground" aria-hidden="true"></div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="comic-panel">
+          <div class="panel-sky">
+            <span class="deco deco-star s1"></span>
+            <span class="deco deco-star s2"></span>
+            <span class="deco deco-cloud c1"></span>
+            <span class="deco deco-cloud c2"></span>
+            <span class="deco deco-clock">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff" stroke="#26215c" stroke-width="4"/><line x1="24" y1="24" x2="24" y2="13" stroke="#26215c" stroke-width="4" stroke-linecap="round"/><line x1="24" y1="24" x2="32" y2="28" stroke="#ff5d8f" stroke-width="4" stroke-linecap="round"/></svg>
+            </span>
+            <svg class="naura" viewBox="0 0 300 360" role="img" aria-label="Naura melambai">
+              <ellipse cx="150" cy="340" rx="88" ry="13" fill="#26215c" opacity="0.16"/>
+              <rect x="112" y="272" width="30" height="58" rx="7" fill="#3a6fd8" stroke="#26215c" stroke-width="5"/>
+              <rect x="158" y="272" width="30" height="58" rx="7" fill="#3a6fd8" stroke="#26215c" stroke-width="5"/>
+              <rect x="104" y="322" width="44" height="16" rx="6" fill="#ffffff" stroke="#26215c" stroke-width="5"/>
+              <rect x="152" y="322" width="44" height="16" rx="6" fill="#ffffff" stroke="#26215c" stroke-width="5"/>
+              <g class="arm arm-left">
+                <rect x="62" y="196" width="26" height="74" rx="10" fill="#ff5d8f" stroke="#26215c" stroke-width="5"/>
+                <rect x="60" y="262" width="30" height="28" rx="9" fill="#ffd9a3" stroke="#26215c" stroke-width="5"/>
+              </g>
+              <rect x="92" y="188" width="116" height="96" rx="14" fill="#ff5d8f" stroke="#26215c" stroke-width="5"/>
+              <rect x="122" y="252" width="56" height="24" rx="8" fill="#e84a7d" stroke="#26215c" stroke-width="4"/>
+              <circle cx="150" cy="226" r="21" fill="#ffffff" stroke="#26215c" stroke-width="5"/>
+              <line x1="150" y1="226" x2="150" y2="212" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <line x1="150" y1="226" x2="161" y2="231" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="150" cy="226" r="3.5" fill="#ff5d8f"/>
+              <g class="arm arm-wave">
+                <rect x="212" y="128" width="26" height="78" rx="10" fill="#ff5d8f" stroke="#26215c" stroke-width="5"/>
+                <rect x="208" y="98" width="34" height="36" rx="10" fill="#ffd9a3" stroke="#26215c" stroke-width="5"/>
+              </g>
+              <circle cx="66" cy="104" r="30" fill="#5b3a29" stroke="#26215c" stroke-width="5"/>
+              <circle cx="234" cy="104" r="30" fill="#5b3a29" stroke="#26215c" stroke-width="5"/>
+              <circle cx="88" cy="82" r="10" fill="#ffd23f" stroke="#26215c" stroke-width="4"/>
+              <circle cx="212" cy="82" r="10" fill="#ffd23f" stroke="#26215c" stroke-width="4"/>
+              <rect x="84" y="52" width="132" height="126" rx="16" fill="#ffd9a3" stroke="#26215c" stroke-width="5"/>
+              <path d="M84 96 L84 68 Q84 52 100 52 L200 52 Q216 52 216 68 L216 96 Q188 76 164 92 Q150 80 132 92 Q106 76 84 96 Z"
+                    fill="#5b3a29" stroke="#26215c" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="122" cy="122" r="7" fill="#26215c"/>
+              <circle cx="178" cy="122" r="7" fill="#26215c"/>
+              <circle cx="124.5" cy="119.5" r="2.4" fill="#fff"/>
+              <circle cx="180.5" cy="119.5" r="2.4" fill="#fff"/>
+              <path d="M132 144 Q150 160 168 144" fill="none" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="104" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
+              <ellipse cx="196" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
+            </svg>
+            <p class="speech">Cuma semenit,<br>tapi tamat!</p>
+          </div>
+          <div class="panel-ground" aria-hidden="true"></div>
+        </div>
+        <p class="hero-caption">Naura, kuncir dua, hoodie pink ikon jam — tokoh tetap di semua episode.</p>
+      </div>
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Cerita semenit</span><i>★</i><span>Bayangan terlambat</span><i>★</i><span>Kentut berwarna</span><i>★</i><span>Sihir hati</span><i>★</i><span>Ketukan ketiga</span><i>★</i><span>Video baru tiap hari</span><i>★</i>
+      <span>Cerita semenit</span><i>★</i><span>Bayangan terlambat</span><i>★</i><span>Kentut berwarna</span><i>★</i><span>Sihir hati</span><i>★</i><span>Ketukan ketiga</span><i>★</i><span>Video baru tiap hari</span><i>★</i>
+    </div>
+  </div>
+
   <!-- ============ BLOG ============ -->
-  <section id="blog" class="section" aria-labelledby="judul-blog">
-    <div class="section-head">
-      <h2 id="judul-blog">Blog aktivitas Naura</h2>
-      <p>Catatan harianku di luar Instagram: cerita di balik tiap episode, dan hal-hal kecil yang terjadi di kotaku.</p>
-    </div>
+  <section id="blog" class="band band-paper" aria-labelledby="judul-blog">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>01</span>Buku catatanku</p>
+        <h2 id="judul-blog">Blog aktivitas Naura</h2>
+        <p class="section-desc">Catatan harianku di luar Instagram: cerita di balik tiap episode, dan hal-hal kecil yang terjadi di kotaku.</p>
+      </div>
 
-    <div class="chips" role="group" aria-label="Saring postingan berdasarkan kategori">
-      <button type="button" class="chip is-active" data-filter="Semua" aria-pressed="true">Semua</button>
-      <button type="button" class="chip" data-filter="Cerita" aria-pressed="false">Cerita</button>
-      <button type="button" class="chip" data-filter="Horor" aria-pressed="false">Horor</button>
-      <button type="button" class="chip" data-filter="Sihir" aria-pressed="false">Sihir</button>
-      <button type="button" class="chip" data-filter="Di Balik Layar" aria-pressed="false">Di Balik Layar</button>
-    </div>
+      <div class="chips reveal" role="group" aria-label="Saring postingan berdasarkan kategori">
+        <button type="button" class="chip is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-filter="Cerita" aria-pressed="false">Cerita</button>
+        <button type="button" class="chip" data-filter="Horor" aria-pressed="false">Horor</button>
+        <button type="button" class="chip" data-filter="Sihir" aria-pressed="false">Sihir</button>
+        <button type="button" class="chip" data-filter="Di Balik Layar" aria-pressed="false">Di Balik Layar</button>
+      </div>
 
-    <div id="post-list" class="post-list" aria-live="polite">
-      <p class="blog-status">Sebentar ya, lagi membuka buku catatanku…</p>
+      <div id="post-list" class="post-grid" aria-live="polite">
+        <p class="blog-status">Sebentar ya, lagi membuka buku catatanku…</p>
+      </div>
+      <noscript>
+        <p class="blog-status">Blogku butuh JavaScript untuk membuka catatan. Episode-episodenya tetap bisa kamu tonton di bawah, atau langsung di Instagram @naurasemenit.</p>
+      </noscript>
     </div>
-    <noscript>
-      <p class="blog-status">Blogku butuh JavaScript untuk membuka catatan. Episode-episodenya tetap bisa kamu tonton di bawah, atau langsung di Instagram @naurasemenit.</p>
-    </noscript>
   </section>
 
   <!-- ============ EPISODE ============ -->
-  <section id="episode" class="section" aria-labelledby="judul-episode">
-    <div class="section-head">
-      <h2 id="judul-episode">Semua episode</h2>
-      <p>Lima cerita, lima dunia berbeda. Klik kartunya untuk menonton Reel-nya.</p>
-    </div>
+  <section id="episode" class="band band-blue" aria-labelledby="judul-episode">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>02</span>Katalog serial</p>
+        <h2 id="judul-episode">Semua episode</h2>
+        <p class="section-desc">Lima cerita, lima dunia berbeda. Klik kartunya untuk menonton Reel-nya.</p>
+      </div>
 
-    <div class="episode-grid">
+      <div class="episode-grid">
 
-      <article class="episode-card">
-        <a class="poster poster-bayangan" href="https://www.instagram.com/reel/Dhk27I0uiuO/" target="_blank" rel="noopener"
-           aria-label="Tonton episode Bayanganku Terlambat Lima Detik di Instagram">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <circle cx="132" cy="52" r="26" fill="#fff" stroke="#1b1b2f" stroke-width="5"/>
-            <line x1="132" y1="52" x2="132" y2="36" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
-            <line x1="132" y1="52" x2="144" y2="58" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
-            <rect x="38" y="34" width="34" height="34" rx="7" fill="#ffd9a3" stroke="#1b1b2f" stroke-width="5"/>
-            <rect x="42" y="70" width="26" height="34" rx="6" fill="#ff5d8f" stroke="#1b1b2f" stroke-width="5"/>
-            <g opacity="0.45" fill="#1b1b2f">
-              <rect x="86" y="52" width="30" height="30" rx="7"/>
-              <rect x="90" y="84" width="22" height="30" rx="6"/>
-            </g>
-            <path d="M78 46 q14 -8 26 0" fill="none" stroke="#1b1b2f" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>
-          </svg>
-          <span class="poster-tag">Episode pertama</span>
-        </a>
-        <div class="episode-body">
-          <h3>Bayanganku Terlambat Lima Detik</h3>
-          <p>Di kotaku bayangan semua orang bergerak lima detik lebih lambat. Petak umpet jadi mustahil — tapi bayangan yang terlambat ternyata bisa menyelamatkanmu.</p>
-          <a class="episode-link" href="https://www.instagram.com/reel/Dhk27I0uiuO/" target="_blank" rel="noopener">Tonton Reel-nya</a>
-        </div>
-      </article>
+        <article class="episode-card reveal">
+          <a class="poster poster-bayangan" href="https://www.instagram.com/reel/Dhk27I0uiuO/" target="_blank" rel="noopener"
+             aria-label="Tonton episode Bayanganku Terlambat Lima Detik di Instagram">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <circle cx="132" cy="52" r="26" fill="#fff" stroke="#26215c" stroke-width="5"/>
+              <line x1="132" y1="52" x2="132" y2="36" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <line x1="132" y1="52" x2="144" y2="58" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <rect x="38" y="34" width="34" height="34" rx="7" fill="#ffd9a3" stroke="#26215c" stroke-width="5"/>
+              <rect x="42" y="70" width="26" height="34" rx="6" fill="#ff5d8f" stroke="#26215c" stroke-width="5"/>
+              <g opacity="0.45" fill="#26215c"><rect x="86" y="52" width="30" height="30" rx="7"/><rect x="90" y="84" width="22" height="30" rx="6"/></g>
+              <path d="M78 46 q14 -8 26 0" fill="none" stroke="#26215c" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>
+            </svg>
+            <span class="ep-number">EP 01</span>
+          </a>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Cerita">Cerita</span><span>Episode pertama</span></p>
+            <h3>Bayanganku Terlambat Lima Detik</h3>
+            <p>Di kotaku bayangan semua orang bergerak lima detik lebih lambat. Petak umpet jadi mustahil — tapi bayangan yang terlambat ternyata bisa menyelamatkanmu.</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/reel/Dhk27I0uiuO/" target="_blank" rel="noopener">Tonton Reel-nya</a>
+          </div>
+        </article>
 
-      <article class="episode-card">
-        <a class="poster poster-kentut" href="https://www.instagram.com/reel/Dhk9F1DPRH4/" target="_blank" rel="noopener"
-           aria-label="Tonton episode Kentutku Berwarna-warni di Instagram">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <path d="M30 118 a70 70 0 0 1 140 0" fill="none" stroke="#ff5d5d" stroke-width="11"/>
-            <path d="M44 118 a56 56 0 0 1 112 0" fill="none" stroke="#ffb84d" stroke-width="11"/>
-            <path d="M58 118 a42 42 0 0 1 84 0" fill="none" stroke="#ffd23f" stroke-width="11"/>
-            <path d="M72 118 a28 28 0 0 1 56 0" fill="none" stroke="#57cc6a" stroke-width="11"/>
-            <ellipse cx="52" cy="122" rx="26" ry="13" fill="#fff" stroke="#1b1b2f" stroke-width="4"/>
-            <ellipse cx="150" cy="122" rx="26" ry="13" fill="#fff" stroke="#1b1b2f" stroke-width="4"/>
-            <circle cx="100" cy="52" r="7" fill="#ff8fb5" stroke="#1b1b2f" stroke-width="3"/>
-            <circle cx="128" cy="36" r="5" fill="#8fd0ff" stroke="#1b1b2f" stroke-width="3"/>
-            <circle cx="76" cy="34" r="5" fill="#c39bff" stroke="#1b1b2f" stroke-width="3"/>
-          </svg>
-          <span class="poster-tag">Part 1</span>
-        </a>
-        <div class="episode-body">
-          <h3>Kentutku Berwarna-warni</h3>
-          <p>Perasaan orang terlihat dari warna kentutnya: suka itu pink, marah itu merah. Kecuali Raka — kentutnya selalu abu-abu. Kenapa ya?</p>
-          <a class="episode-link" href="https://www.instagram.com/reel/Dhk9F1DPRH4/" target="_blank" rel="noopener">Tonton Reel-nya</a>
-        </div>
-      </article>
+        <article class="episode-card reveal">
+          <a class="poster poster-kentut" href="https://www.instagram.com/reel/Dhk9F1DPRH4/" target="_blank" rel="noopener"
+             aria-label="Tonton episode Kentutku Berwarna-warni di Instagram">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M30 118 a70 70 0 0 1 140 0" fill="none" stroke="#ff5d5d" stroke-width="11"/>
+              <path d="M44 118 a56 56 0 0 1 112 0" fill="none" stroke="#ffb84d" stroke-width="11"/>
+              <path d="M58 118 a42 42 0 0 1 84 0" fill="none" stroke="#ffd23f" stroke-width="11"/>
+              <path d="M72 118 a28 28 0 0 1 56 0" fill="none" stroke="#57cc6a" stroke-width="11"/>
+              <ellipse cx="52" cy="122" rx="26" ry="13" fill="#fff" stroke="#26215c" stroke-width="4"/>
+              <ellipse cx="150" cy="122" rx="26" ry="13" fill="#fff" stroke="#26215c" stroke-width="4"/>
+              <circle cx="100" cy="52" r="7" fill="#ff8fb5" stroke="#26215c" stroke-width="3"/>
+              <circle cx="128" cy="36" r="5" fill="#8fd0ff" stroke="#26215c" stroke-width="3"/>
+              <circle cx="76" cy="34" r="5" fill="#c39bff" stroke="#26215c" stroke-width="3"/>
+            </svg>
+            <span class="ep-number">EP 02</span>
+          </a>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Cerita">Cerita</span><span>Part 1</span></p>
+            <h3>Kentutku Berwarna-warni</h3>
+            <p>Perasaan orang terlihat dari warna kentutnya: suka itu pink, marah itu merah. Kecuali Raka — kentutnya selalu abu-abu. Kenapa ya?</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/reel/Dhk9F1DPRH4/" target="_blank" rel="noopener">Tonton Reel-nya</a>
+          </div>
+        </article>
 
-      <article class="episode-card">
-        <a class="poster poster-sihir1" href="https://www.instagram.com/reel/DhlHNjYOGqT/" target="_blank" rel="noopener"
-           aria-label="Tonton episode Sihir Naura Part 1 Anak Tanpa Sihir di Instagram">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <path d="M100 22 l9 24 25 1 -20 16 7 25 -21 -15 -21 15 7 -25 -20 -16 25 -1 Z"
-                  fill="#ffd23f" stroke="#1b1b2f" stroke-width="5" stroke-linejoin="round"/>
-            <circle cx="42" cy="44" r="5" fill="#fff"/>
-            <circle cx="162" cy="38" r="4" fill="#fff"/>
-            <circle cx="176" cy="82" r="5" fill="#fff"/>
-            <circle cx="30" cy="92" r="4" fill="#fff"/>
-            <ellipse cx="66" cy="126" rx="52" ry="15" fill="#cfd6e4"/>
-            <ellipse cx="140" cy="130" rx="56" ry="16" fill="#aeb9cf"/>
-          </svg>
-          <span class="poster-tag">Sihir · Part 1</span>
-        </a>
-        <div class="episode-body">
-          <h3>Sihir Naura Part 1: Anak Tanpa Sihir</h3>
-          <p>Semua orang di kotaku punya sihir hebat — api, air, angin, bunga, listrik. Kecuali aku. Lalu kabut gelap turun…</p>
-          <a class="episode-link" href="https://www.instagram.com/reel/DhlHNjYOGqT/" target="_blank" rel="noopener">Tonton Reel-nya</a>
-        </div>
-      </article>
+        <article class="episode-card reveal">
+          <a class="poster poster-sihir1" href="https://www.instagram.com/reel/DhlHNjYOGqT/" target="_blank" rel="noopener"
+             aria-label="Tonton episode Sihir Naura Part 1 Anak Tanpa Sihir di Instagram">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M100 22 l9 24 25 1 -20 16 7 25 -21 -15 -21 15 7 -25 -20 -16 25 -1 Z" fill="#ffd23f" stroke="#26215c" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="42" cy="44" r="5" fill="#fff"/><circle cx="162" cy="38" r="4" fill="#fff"/>
+              <circle cx="176" cy="82" r="5" fill="#fff"/><circle cx="30" cy="92" r="4" fill="#fff"/>
+              <ellipse cx="66" cy="126" rx="52" ry="15" fill="#cfd6e4"/>
+              <ellipse cx="140" cy="130" rx="56" ry="16" fill="#aeb9cf"/>
+            </svg>
+            <span class="ep-number">EP 03</span>
+          </a>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Sihir">Sihir</span><span>Part 1 · Cliffhanger</span></p>
+            <h3>Sihir Naura Part 1: Anak Tanpa Sihir</h3>
+            <p>Semua orang di kotaku punya sihir hebat — api, air, angin, bunga, listrik. Kecuali aku. Lalu kabut gelap turun…</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/reel/DhlHNjYOGqT/" target="_blank" rel="noopener">Tonton Reel-nya</a>
+          </div>
+        </article>
 
-      <article class="episode-card">
-        <a class="poster poster-sihir2" href="https://www.instagram.com/reel/Dhl7WhyvITU/" target="_blank" rel="noopener"
-           aria-label="Tonton episode Sihir Naura Part 2 Sihir yang Tak Terduga di Instagram">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <path d="M100 118 C60 92 44 70 44 50 a24 24 0 0 1 44 -13 a24 24 0 0 1 44 13 c0 20 -16 42 -32 68 Z"
-                  transform="translate(0 6)" fill="#ff5d8f" stroke="#1b1b2f" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M100 34 l4 11 12 1 -9 8 3 12 -10 -7 -10 7 3 -12 -9 -8 12 -1 Z"
-                  fill="#ffd23f" stroke="#1b1b2f" stroke-width="4" stroke-linejoin="round"/>
-            <g stroke="#1b1b2f" stroke-width="4" stroke-linecap="round">
-              <line x1="34" y1="34" x2="26" y2="24"/>
-              <line x1="166" y1="34" x2="174" y2="24"/>
-              <line x1="28" y1="84" x2="16" y2="84"/>
-              <line x1="172" y1="84" x2="184" y2="84"/>
-            </g>
-          </svg>
-          <span class="poster-tag">Sihir · Part 2 · TAMAT</span>
-        </a>
-        <div class="episode-body">
-          <h3>Sihir Naura Part 2: Sihir yang Tak Terduga</h3>
-          <p>Kabut gelap memadamkan sihir semua orang. Ternyata sihirku adalah sihir hati: menyalakan kembali sihir orang lain.</p>
-          <a class="episode-link" href="https://www.instagram.com/reel/Dhl7WhyvITU/" target="_blank" rel="noopener">Tonton Reel-nya</a>
-        </div>
-      </article>
+        <article class="episode-card reveal">
+          <a class="poster poster-sihir2" href="https://www.instagram.com/reel/Dhl7WhyvITU/" target="_blank" rel="noopener"
+             aria-label="Tonton episode Sihir Naura Part 2 Sihir yang Tak Terduga di Instagram">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M100 118 C60 92 44 70 44 50 a24 24 0 0 1 44 -13 a24 24 0 0 1 44 13 c0 20 -16 42 -32 68 Z" transform="translate(0 6)" fill="#ff5d8f" stroke="#26215c" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M100 34 l4 11 12 1 -9 8 3 12 -10 -7 -10 7 3 -12 -9 -8 12 -1 Z" fill="#ffd23f" stroke="#26215c" stroke-width="4" stroke-linejoin="round"/>
+              <g stroke="#26215c" stroke-width="4" stroke-linecap="round">
+                <line x1="34" y1="34" x2="26" y2="24"/><line x1="166" y1="34" x2="174" y2="24"/>
+                <line x1="28" y1="84" x2="16" y2="84"/><line x1="172" y1="84" x2="184" y2="84"/>
+              </g>
+            </svg>
+            <span class="ep-number">EP 04</span>
+          </a>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Sihir">Sihir</span><span>Part 2 · TAMAT</span></p>
+            <h3>Sihir Naura Part 2: Sihir yang Tak Terduga</h3>
+            <p>Kabut gelap memadamkan sihir semua orang. Ternyata sihirku adalah sihir hati: menyalakan kembali sihir orang lain.</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/reel/Dhl7WhyvITU/" target="_blank" rel="noopener">Tonton Reel-nya</a>
+          </div>
+        </article>
 
-      <article class="episode-card">
-        <a class="poster poster-horor" href="https://www.instagram.com/reel/DhmM8quvQij/" target="_blank" rel="noopener"
-           aria-label="Tonton episode horor Jangan Jawab Ketukan Ketiga di Instagram">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <rect x="68" y="16" width="64" height="122" rx="6" fill="#7a4a2b" stroke="#1b1b2f" stroke-width="5"/>
-            <rect x="80" y="30" width="40" height="42" rx="4" fill="none" stroke="#1b1b2f" stroke-width="4"/>
-            <rect x="80" y="84" width="40" height="42" rx="4" fill="none" stroke="#1b1b2f" stroke-width="4"/>
-            <circle cx="122" cy="80" r="6" fill="#ffd23f" stroke="#1b1b2f" stroke-width="4"/>
-            <rect x="68" y="132" width="64" height="6" fill="#ffd23f"/>
-            <g stroke="#bfe3ff" stroke-width="4" stroke-linecap="round">
-              <line x1="34" y1="24" x2="28" y2="42"/>
-              <line x1="50" y1="58" x2="44" y2="76"/>
-              <line x1="166" y1="24" x2="160" y2="42"/>
-              <line x1="152" y1="62" x2="146" y2="80"/>
-            </g>
-            <text x="34" y="122" font-family="inherit" font-size="17" font-weight="900" fill="#fff">TOK</text>
-            <text x="140" y="122" font-family="inherit" font-size="17" font-weight="900" fill="#fff">TOK</text>
-          </svg>
-          <span class="poster-tag">Horor</span>
-        </a>
-        <div class="episode-body">
-          <h3>Jangan Jawab Ketukan Ketiga</h3>
-          <p>Malam hujan, aku sendirian di rumah. Ketukan pertama suara Ibu, kedua suara Raka, ketiga… suaraku sendiri.</p>
-          <a class="episode-link" href="https://www.instagram.com/reel/DhmM8quvQij/" target="_blank" rel="noopener">Tonton Reel-nya</a>
-        </div>
-      </article>
+        <article class="episode-card reveal">
+          <a class="poster poster-horor" href="https://www.instagram.com/reel/DhmM8quvQij/" target="_blank" rel="noopener"
+             aria-label="Tonton episode horor Jangan Jawab Ketukan Ketiga di Instagram">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <rect x="68" y="16" width="64" height="122" rx="6" fill="#7a4a2b" stroke="#26215c" stroke-width="5"/>
+              <rect x="80" y="30" width="40" height="42" rx="4" fill="none" stroke="#26215c" stroke-width="4"/>
+              <rect x="80" y="84" width="40" height="42" rx="4" fill="none" stroke="#26215c" stroke-width="4"/>
+              <circle cx="122" cy="80" r="6" fill="#ffd23f" stroke="#26215c" stroke-width="4"/>
+              <rect x="68" y="132" width="64" height="6" fill="#ffd23f"/>
+              <g stroke="#bfe3ff" stroke-width="4" stroke-linecap="round">
+                <line x1="34" y1="24" x2="28" y2="42"/><line x1="50" y1="58" x2="44" y2="76"/>
+                <line x1="166" y1="24" x2="160" y2="42"/><line x1="152" y1="62" x2="146" y2="80"/>
+              </g>
+              <text x="30" y="122" font-size="17" font-weight="900" fill="#fff">TOK</text>
+              <text x="138" y="122" font-size="17" font-weight="900" fill="#fff">TOK</text>
+            </svg>
+            <span class="ep-number">EP 05</span>
+          </a>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Horor">Horor</span><span>Episode horor pertama</span></p>
+            <h3>Jangan Jawab Ketukan Ketiga</h3>
+            <p>Malam hujan, aku sendirian di rumah. Ketukan pertama suara Ibu, kedua suara Raka, ketiga… suaraku sendiri.</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/reel/DhmM8quvQij/" target="_blank" rel="noopener">Tonton Reel-nya</a>
+          </div>
+        </article>
 
-      <article class="episode-card episode-next">
-        <div class="poster poster-next" aria-hidden="true">
-          <span class="next-q">?</span>
-        </div>
-        <div class="episode-body">
-          <h3>Besok cerita apa lagi ya?</h3>
-          <p>Episode baru lahir tiap hari. Kalau kamu punya ide cerita semenit yang aneh, tulis di komentar Reel terakhirku.</p>
-          <a class="episode-link" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Usulkan di Instagram</a>
-        </div>
-      </article>
+        <article class="episode-card episode-next reveal">
+          <div class="poster poster-next" aria-hidden="true">
+            <span class="next-q">?</span>
+            <span class="next-stars" aria-hidden="true">★ ★ ★</span>
+          </div>
+          <div class="episode-body">
+            <p class="episode-meta"><span class="tag" data-tag="Di Balik Layar">Segera</span><span>Episode berikutnya</span></p>
+            <h3>Besok cerita apa lagi ya?</h3>
+            <p>Episode baru lahir tiap hari. Kalau kamu punya ide cerita semenit yang aneh, tulis di komentar Reel terakhirku.</p>
+            <a class="btn btn-yellow" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Usulkan di Instagram</a>
+          </div>
+        </article>
 
+      </div>
     </div>
   </section>
 
   <!-- ============ TENTANG ============ -->
-  <section id="tentang" class="section" aria-labelledby="judul-tentang">
-    <div class="about-card">
-      <h2 id="judul-tentang">Tentang Naura</h2>
-      <p>
-        Aku tokoh tetap di semua cerita Naura Semenit. Dunianya boleh berganti tiap
-        episode — kota bayangan lambat, kota kentut berwarna, kota sihir — tapi
-        akunya selalu sama: anak berkuncir dua yang penasaran dan suka bertanya
-        “kenapa ya?”.
-      </p>
-      <ul class="fact-list">
-        <li><strong>Hoodie pink ikon jam</strong> — karena ceritaku selalu cuma semenit, jamnya ikut ke mana-mana.</li>
-        <li><strong>Kuncir dua</strong> dengan ikat rambut kuning, biar gampang dikenali dari jauh.</li>
-        <li><strong>Raka</strong> sahabatku. Dia yang kentutnya abu-abu itu, dan yang suaranya ditiru di ketukan kedua.</li>
-        <li><strong>Aturan mainku:</strong> tiap episode cerita baru yang berdiri sendiri dan tamat dalam satu video. Kecuali arc sihir kemarin — itu memang dua part.</li>
-        <li><strong>Di luar episode</strong> aku menulis blog di website ini, jadi aktivitasnya tidak cuma numpang lewat di Instagram.</li>
-      </ul>
+  <section id="tentang" class="band band-navy" aria-labelledby="judul-tentang">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow-light"><span>03</span>Profil karakter</p>
+        <h2 id="judul-tentang">Tentang Naura</h2>
+        <p class="section-desc">Dunianya berganti tiap episode — kota bayangan lambat, kota kentut berwarna, kota sihir — tapi akunya selalu sama.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="profile-card reveal" aria-label="Kartu profil Naura">
+          <div class="profile-portrait" aria-hidden="true">
+            <svg viewBox="0 0 200 190">
+              <circle cx="34" cy="66" r="24" fill="#5b3a29" stroke="#26215c" stroke-width="5"/>
+              <circle cx="166" cy="66" r="24" fill="#5b3a29" stroke="#26215c" stroke-width="5"/>
+              <circle cx="52" cy="48" r="8" fill="#ffd23f" stroke="#26215c" stroke-width="4"/>
+              <circle cx="148" cy="48" r="8" fill="#ffd23f" stroke="#26215c" stroke-width="4"/>
+              <rect x="48" y="24" width="104" height="100" rx="14" fill="#ffd9a3" stroke="#26215c" stroke-width="5"/>
+              <path d="M48 60 L48 38 Q48 24 62 24 L138 24 Q152 24 152 38 L152 60 Q128 44 110 56 Q100 47 86 56 Q66 44 48 60Z" fill="#5b3a29" stroke="#26215c" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="80" cy="80" r="6" fill="#26215c"/><circle cx="120" cy="80" r="6" fill="#26215c"/>
+              <path d="M86 98 Q100 110 114 98" fill="none" stroke="#26215c" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="64" cy="96" rx="9" ry="6" fill="#ffb3c6"/><ellipse cx="136" cy="96" rx="9" ry="6" fill="#ffb3c6"/>
+              <path d="M58 190 L66 138 Q100 124 134 138 L142 190 Z" fill="#ff5d8f" stroke="#26215c" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="100" cy="162" r="15" fill="#fff" stroke="#26215c" stroke-width="4"/>
+              <line x1="100" y1="162" x2="100" y2="152" stroke="#26215c" stroke-width="4" stroke-linecap="round"/>
+              <line x1="100" y1="162" x2="108" y2="166" stroke="#26215c" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Naura</h3>
+          <p class="profile-role">Pencerita semenit · tokoh tetap semua episode</p>
+          <ul class="profile-chips">
+            <li>Kuncir dua</li><li>Hoodie pink</li><li>Penasihat “kenapa ya?”</li>
+          </ul>
+          <a class="btn btn-pink" href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">@naurasemenit</a>
+        </article>
+
+        <div class="fact-grid">
+          <article class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#26215c" stroke-width="4"/><line x1="24" y1="24" x2="24" y2="14" stroke="#26215c" stroke-width="4" stroke-linecap="round"/><line x1="24" y1="24" x2="31" y2="28" stroke="#ff5d8f" stroke-width="4" stroke-linecap="round"/></svg></span>
+            <h3>Hoodie pink ikon jam</h3>
+            <p>Karena ceritaku selalu cuma semenit, jamnya ikut ke mana-mana.</p>
+          </article>
+          <article class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="12" cy="20" r="9" fill="#5b3a29" stroke="#26215c" stroke-width="3.5"/><circle cx="36" cy="20" r="9" fill="#5b3a29" stroke="#26215c" stroke-width="3.5"/><circle cx="19" cy="14" r="4.5" fill="#ffd23f" stroke="#26215c" stroke-width="3"/><circle cx="29" cy="14" r="4.5" fill="#ffd23f" stroke="#26215c" stroke-width="3"/><rect x="17" y="24" width="14" height="14" rx="4" fill="#ffd9a3" stroke="#26215c" stroke-width="3.5"/></svg></span>
+            <h3>Kuncir dua, ikat kuning</h3>
+            <p>Biar gampang dikenali dari jauh — dari ujung kota mana pun ceritanya.</p>
+          </article>
+          <article class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="15" height="15" rx="4" fill="#ffd9a3" stroke="#26215c" stroke-width="3.5"/><rect x="27" y="14" width="15" height="15" rx="4" fill="#c9a37e" stroke="#26215c" stroke-width="3.5"/><rect x="8" y="31" width="11" height="11" rx="3" fill="#ff5d8f" stroke="#26215c" stroke-width="3.5"/><rect x="29" y="31" width="11" height="11" rx="3" fill="#4aa8e8" stroke="#26215c" stroke-width="3.5"/></svg></span>
+            <h3>Raka, sahabatku</h3>
+            <p>Dia yang kentutnya abu-abu itu, dan yang suaranya ditiru di ketukan kedua.</p>
+          </article>
+          <article class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6" fill="#fff" stroke="#26215c" stroke-width="3.5"/><path d="M15 18h18M15 25h18M15 32h11" stroke="#26215c" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="36" r="7" fill="#ffd23f" stroke="#26215c" stroke-width="3.5"/></svg></span>
+            <h3>Aturan mainku</h3>
+            <p>Tiap episode cerita baru yang berdiri sendiri dan tamat dalam satu video. Kecuali arc sihir kemarin — itu memang dua part.</p>
+          </article>
+          <article class="fact fact-wide reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38 L14 14 L30 10 L38 26 L24 40 Z" fill="#fff" stroke="#26215c" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 14 L24 24 L30 10" fill="none" stroke="#ff5d8f" stroke-width="3.5" stroke-linejoin="round"/></svg></span>
+            <div>
+              <h3>Di luar episode</h3>
+              <p>Aku menulis blog di website ini, jadi aktivitasnya tidak cuma numpang lewat di Instagram. Anggap saja buku catatanku yang boleh kamu intip.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  <p><strong>Naura Semenit</strong> — cerita animasi random, cuma semenit.</p>
-  <p>
-    <a href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Instagram @naurasemenit</a>
-    <span aria-hidden="true">·</span>
-    <a href="#blog">Blog</a>
-    <span aria-hidden="true">·</span>
-    <a href="#episode">Episode</a>
-  </p>
-  <p class="footer-small">Tokoh dan cerita orisinal. Dibuat dengan HTML, CSS, JavaScript, dan Markdown — tanpa ribet.</p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-logo">Naura<em>Semenit</em></p>
+      <p class="footer-tagline">cerita animasi random, cuma semenit.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Navigasi bawah">
+      <a href="https://www.instagram.com/naurasemenit/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#blog">Blog</a>
+      <a href="#episode">Episode</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Naura Semenit. Tokoh dan cerita orisinal.</p>
+    <p>Dibuat dengan HTML, CSS, JavaScript, dan Markdown.</p>
+  </div>
 </footer>
 
 <!-- Pembaca postingan -->
 <dialog id="reader" class="reader" aria-labelledby="reader-title">
-  <div class="reader-inner">
+  <div class="reader-head">
+    <p class="reader-meta"><span class="tag" id="reader-tag"></span><span id="reader-date"></span></p>
     <button type="button" class="reader-close" id="reader-close" aria-label="Tutup postingan">✕</button>
-    <p class="reader-meta"><span id="reader-date"></span> <span class="tag" id="reader-tag"></span></p>
+  </div>
+  <div class="reader-inner">
     <h2 id="reader-title"></h2>
     <div id="reader-body" class="reader-body"></div>
-    <p id="reader-reel-wrap" hidden>
+    <p id="reader-reel-wrap" class="reader-reel-wrap" hidden>
       <a class="btn btn-pink" id="reader-reel" href="#" target="_blank" rel="noopener">Tonton Reel-nya di Instagram</a>
     </p>
+    <p class="reader-sign">— Naura, dari buku catatanku</p>
   </div>
 </dialog>
 

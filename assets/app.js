@@ -124,11 +124,19 @@
       listEl.appendChild(empty);
       return;
     }
-    visible.forEach(function (post) {
+    visible.forEach(function (post, idx) {
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "post-card";
+      var featured = activeFilter === "Semua" && idx === 0;
+      card.className = "post-card" + (featured ? " is-featured" : "");
+      card.dataset.tag = post.tag;
       card.setAttribute("aria-label", "Baca postingan: " + post.title);
+      if (featured) {
+        var flag = document.createElement("span");
+        flag.className = "featured-flag";
+        flag.textContent = "Terbaru";
+        card.appendChild(flag);
+      }
 
       var meta = document.createElement("span");
       meta.className = "post-meta";
@@ -150,7 +158,12 @@
 
       var read = document.createElement("span");
       read.className = "post-read";
-      read.textContent = "Baca catatannya →";
+      read.textContent = "Baca catatannya ";
+      var arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      read.appendChild(arrow);
 
       card.appendChild(meta);
       card.appendChild(h);
@@ -237,4 +250,41 @@
       renderList();
     })
     .catch(showError);
+
+  /* Reveal halus saat section masuk layar. */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          revealIO.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Active state navigasi mengikuti section yang sedang dibaca. */
+  var navLinks = {};
+  document.querySelectorAll("[data-nav]").forEach(function (a) {
+    navLinks[a.dataset.nav] = a;
+  });
+  if ("IntersectionObserver" in window) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && navLinks[e.target.id]) {
+          Object.keys(navLinks).forEach(function (k) {
+            navLinks[k].classList.toggle("is-current", k === e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    ["blog", "episode", "tentang"].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) navIO.observe(s);
+    });
+  }
 })();
