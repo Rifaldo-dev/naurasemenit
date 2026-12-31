@@ -1,4 +1,4 @@
-/* naura-rig phase1 layered-assets
+/* naura-rig phase2 character-rig (phase1 layered-assets)
    Naura Semenit — aset karakter berlapis untuk rig 2D.
    Setiap bagian tubuh adalah grup SVG terpisah dengan pivot sendiri:
    head, hair, pigtail kiri/kanan (+ikat kuning), torso/hoodie ikon jam,
@@ -102,10 +102,104 @@
     '</svg>';
   }
 
+  /* ── Rig: hierarki transformasi + pivot sendi ─────────────────────
+     torso(pinggang) ├ arm-left(bahu) └ forearm-left(siku) └ hand-left
+                     ├ arm-right(bahu) └ forearm-right(siku) └ hand-right
+                     └ head(leher) ├ pigtail-left/right(pangkal ikat)
+                                   └ face (mata/alis/mulut/pipi)
+     leg-left/right(pinggul) anak root. Rotasi selalu mengelilingi pivot
+     sendinya, jadi gerakan satu bagian tidak merusak posisi bagian lain. */
+  var PIVOT = {
+    torso: [120, 254], head: [120, 148],
+    'pigtail-left': [70, 54], 'pigtail-right': [170, 54],
+    'arm-left': [74, 164], 'forearm-left': [74, 208], 'hand-left': [74, 244],
+    'arm-right': [166, 164], 'forearm-right': [166, 208], 'hand-right': [166, 244],
+    'leg-left': [97, 252], 'leg-right': [143, 252],
+    'eye-left': [98, 98], 'eye-right': [142, 98]
+  };
+  var REST = {
+    torsoTilt: 0, breath: 0, headTilt: 0, headX: 0, headY: 0,
+    pigtailLeft: 0, pigtailRight: 0,
+    armLeft: 17, forearmLeft: 6, handLeft: 0,
+    armRight: -17, forearmRight: -6, handRight: 0,
+    legLeft: 0, legRight: 0,
+    eyeOpen: 1, eyeWide: 1, pupilX: 0, pupilY: 0,
+    browLeftY: 0, browRightY: 0, browLeftTilt: 0, browRightTilt: 0,
+    cheek: 0.85, mouthO: 0,
+    mouth: { x1: 104, y1: 116, cx: 120, cy: 130, x2: 136, y2: 116 }
+  };
+  function rot(part, deg) {
+    var p = PIVOT[part];
+    return 'rotate(' + deg.toFixed(2) + ' ' + p[0] + ' ' + p[1] + ')';
+  }
+  function scaleAbout(cx, cy, sx, sy) {
+    return 'translate(' + cx + ' ' + cy + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) +
+           ') translate(' + (-cx) + ' ' + (-cy) + ')';
+  }
+
+  function createController(el) {
+    var parts = {};
+    el.querySelectorAll('[data-part]').forEach(function (n) {
+      parts[n.getAttribute('data-part')] = n;
+    });
+    var pose = JSON.parse(JSON.stringify(REST));
+
+    function apply() {
+      var b = pose.breath; /* napas: dada/bahu mengembang halus dari pinggang */
+      parts.torso.setAttribute('transform',
+        rot('torso', pose.torsoTilt) + ' ' +
+        scaleAbout(120, 254, 1 + b * 0.012, 1 + b * 0.02));
+      parts.head.setAttribute('transform',
+        'translate(' + pose.headX.toFixed(2) + ' ' + pose.headY.toFixed(2) + ') ' +
+        rot('head', pose.headTilt));
+      parts['pigtail-left'].setAttribute('transform', rot('pigtail-left', pose.pigtailLeft));
+      parts['pigtail-right'].setAttribute('transform', rot('pigtail-right', pose.pigtailRight));
+      parts['arm-left'].setAttribute('transform', rot('arm-left', pose.armLeft));
+      parts['forearm-left'].setAttribute('transform', rot('forearm-left', pose.forearmLeft));
+      parts['hand-left'].setAttribute('transform', rot('hand-left', pose.handLeft));
+      parts['arm-right'].setAttribute('transform', rot('arm-right', pose.armRight));
+      parts['forearm-right'].setAttribute('transform', rot('forearm-right', pose.forearmRight));
+      parts['hand-right'].setAttribute('transform', rot('hand-right', pose.handRight));
+      parts['leg-left'].setAttribute('transform', rot('leg-left', pose.legLeft));
+      parts['leg-right'].setAttribute('transform', rot('leg-right', pose.legRight));
+      var eyeSy = Math.max(0.06, pose.eyeOpen * pose.eyeWide);
+      parts['eye-left'].setAttribute('transform', scaleAbout(98, 98, pose.eyeWide, eyeSy));
+      parts['eye-right'].setAttribute('transform', scaleAbout(142, 98, pose.eyeWide, eyeSy));
+      var pup = 'translate(' + pose.pupilX.toFixed(2) + ' ' + pose.pupilY.toFixed(2) + ')';
+      parts['pupil-left'].setAttribute('transform', pup);
+      parts['pupil-right'].setAttribute('transform', pup);
+      parts['brow-left'].setAttribute('transform',
+        'translate(0 ' + pose.browLeftY.toFixed(2) + ') rotate(' + pose.browLeftTilt.toFixed(2) + ' 98 82)');
+      parts['brow-right'].setAttribute('transform',
+        'translate(0 ' + pose.browRightY.toFixed(2) + ') rotate(' + pose.browRightTilt.toFixed(2) + ' 142 82)');
+      parts['cheek-left'].setAttribute('opacity', pose.cheek.toFixed(2));
+      parts['cheek-right'].setAttribute('opacity', pose.cheek.toFixed(2));
+      var m = pose.mouth;
+      parts.mouth.setAttribute('d',
+        'M' + m.x1.toFixed(1) + ' ' + m.y1.toFixed(1) +
+        ' Q' + m.cx.toFixed(1) + ' ' + m.cy.toFixed(1) +
+        ' ' + m.x2.toFixed(1) + ' ' + m.y2.toFixed(1));
+      parts.mouth.setAttribute('opacity', (1 - Math.min(1, pose.mouthO * 1.6)).toFixed(2));
+      parts['mouth-o'].setAttribute('opacity', Math.min(1, pose.mouthO).toFixed(2));
+      parts['mouth-o'].setAttribute('transform',
+        scaleAbout(120, 121, 0.4 + pose.mouthO * 0.6, 0.4 + pose.mouthO * 0.6));
+    }
+    function setPose(partial) {
+      Object.keys(partial || {}).forEach(function (k) {
+        if (k === 'mouth') { Object.assign(pose.mouth, partial.mouth); }
+        else { pose[k] = partial[k]; }
+      });
+      apply();
+      return pose;
+    }
+    apply();
+    return { el: el, svg: el.querySelector('svg'), parts: parts, pose: pose, setPose: setPose, apply: apply };
+  }
+
   function mount(el) {
     var label = el.getAttribute('data-naura-label') || 'Naura, tokoh utama semua episode';
     el.innerHTML = svgMarkup(label);
-    return { el: el, svg: el.querySelector('svg') };
+    return createController(el);
   }
 
   var instances = [];
