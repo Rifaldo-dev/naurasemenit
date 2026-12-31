@@ -1,4 +1,4 @@
-/* naura-rig phase5 interactive-gestures (phase4 expressions, phase3 idle-blink, phase2 character-rig, phase1 layered-assets)
+/* naura-rig phase6 website-integration (phase5 interactive-gestures, phase4 expressions, phase3 idle-blink, phase2 character-rig, phase1 layered-assets)
    Naura Semenit — aset karakter berlapis untuk rig 2D.
    Setiap bagian tubuh adalah grup SVG terpisah dengan pivot sendiri:
    head, hair, pigtail kiri/kanan (+ikat kuning), torso/hoodie ikon jam,
@@ -471,10 +471,58 @@
   }
 
   var instances = [];
+  function byName(name) {
+    return instances.filter(function (c) {
+      return c.el.getAttribute('data-naura-rig') === name;
+    })[0];
+  }
+  /* Integrasi website: Naura menyapa, bereaksi pada tombol & section. */
+  function integrate() {
+    var hero = byName('hero'), profile = byName('profile');
+    instances.forEach(function (c) {
+      c.el.setAttribute('tabindex', '0');
+      c.el.setAttribute('role', 'button');
+      c.el.setAttribute('aria-label', 'Naura — klik atau tekan Enter untuk menyapa');
+      c.el.setAttribute('title', 'Klik Naura!');
+      c.el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.el.click(); }
+      });
+    });
+    if (hero && !hero.reducedMotion) {
+      setTimeout(function () { hero.playGesture('wave'); }, 700); /* menyapa */
+      document.querySelectorAll('.hero-cta .btn-pink').forEach(function (btn) {
+        btn.addEventListener('mouseenter', function () { hero.setExpression('happy'); });
+        btn.addEventListener('mouseleave', function () { hero.setExpression('neutral'); });
+        btn.addEventListener('focus', function () { hero.setExpression('happy'); });
+        btn.addEventListener('blur', function () { hero.setExpression('neutral'); });
+      });
+      document.querySelectorAll('.hero-cta .btn-paper').forEach(function (btn) {
+        btn.addEventListener('mouseenter', function () { hero.setExpression('curious'); });
+        btn.addEventListener('mouseleave', function () { hero.setExpression('neutral'); });
+      });
+    }
+    if (profile && 'IntersectionObserver' in window) {
+      var greeted = false;
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !greeted) {
+          greeted = true;
+          profile.playGesture('happy'); /* profil menyambut saat terlihat */
+        }
+      }, { threshold: 0.35 }).observe(profile.el);
+    }
+    /* ganti filter blog: Naura profil ikut penasaran/memikirkan */
+    document.querySelectorAll('[data-filter]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        if (profile) profile.setExpression(
+          chip.getAttribute('data-filter') === 'Horor' ? 'scared' : 'curious', 2200);
+      });
+    });
+  }
   function mountAll() {
     document.querySelectorAll('[data-naura-rig]').forEach(function (el) {
       instances.push(mount(el));
     });
+    integrate();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountAll);
