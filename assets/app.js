@@ -130,6 +130,12 @@
       var featured = activeFilter === "Semua" && idx === 0;
       card.className = "post-card" + (featured ? " is-featured" : "");
       card.dataset.tag = post.tag;
+      card.style.animationDelay = (idx * 70) + "ms";
+      var dayNum = document.createElement("span");
+      dayNum.className = "post-date-big";
+      dayNum.setAttribute("aria-hidden", "true");
+      dayNum.textContent = String(post.date || "").slice(8, 10).replace(/^0/, "");
+      card.appendChild(dayNum);
       card.setAttribute("aria-label", "Baca postingan: " + post.title);
       if (featured) {
         var flag = document.createElement("span");
@@ -251,20 +257,30 @@
     })
     .catch(showError);
 
+  /* Tandai elemen untuk reveal; tanpa JS semua tetap terlihat. */
+  document.querySelectorAll(
+    ".chapter, .section-title, .section-desc, .filter-tabs, .journal-note"
+  ).forEach(function (el) { el.classList.add("reveal"); });
+
   /* Reveal halus saat section masuk layar. */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          e.target.classList.add("in");
+          e.target.classList.add("is-in");
           revealIO.unobserve(e.target);
         }
       });
-    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 120px 0px" });
     revealEls.forEach(function (el) { revealIO.observe(el); });
+    setTimeout(function () {
+      revealEls.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
+      });
+    }, 900);
   } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+    revealEls.forEach(function (el) { el.classList.add("is-in"); });
   }
 
   /* Active state navigasi mengikuti section yang sedang dibaca. */
@@ -277,7 +293,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting && navLinks[e.target.id]) {
           Object.keys(navLinks).forEach(function (k) {
-            navLinks[k].classList.toggle("is-current", k === e.target.id);
+            navLinks[k].classList.toggle("is-active", k === e.target.id);
           });
         }
       });
