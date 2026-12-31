@@ -1,4 +1,4 @@
-/* naura-rig phase2 character-rig (phase1 layered-assets)
+/* naura-rig phase3 idle-blink (phase2 character-rig, phase1 layered-assets)
    Naura Semenit — aset karakter berlapis untuk rig 2D.
    Setiap bagian tubuh adalah grup SVG terpisah dengan pivot sendiri:
    head, hair, pigtail kiri/kanan (+ikat kuning), torso/hoodie ikon jam,
@@ -192,8 +192,122 @@
       apply();
       return pose;
     }
+
+    /* ── Mesin animasi: pose target = REST + ekspresi + idle + gestur,
+       lalu dihaluskan (damping) agar transisi tidak patah. ── */
+    var NUMERIC = ['torsoTilt', 'breath', 'headTilt', 'headX', 'headY',
+      'armLeft', 'forearmLeft', 'handLeft', 'armRight', 'forearmRight', 'handRight',
+      'legLeft', 'legRight', 'eyeWide', 'pupilX', 'pupilY',
+      'browLeftY', 'browRightY', 'browLeftTilt', 'browRightTilt', 'cheek', 'mouthO'];
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var state = {
+      running: false, raf: 0, last: 0, t: Math.random() * 20,
+      expression: {}, gesture: null, manual: false,
+      pigL: { x: 0, v: 0 }, pigR: { x: 0, v: 0 },
+      blinkAt: 0, blinkStart: -1, blinksLeft: 0,
+      pupilTarget: { x: 0, y: 0 }, pupilAt: 0, visible: true
+    };
+    function scheduleBlink(now) {
+      state.blinkAt = now + 1800 + Math.random() * 3400; /* interval acak */
+      state.blinksLeft = Math.random() < 0.22 ? 2 : 1;    /* kadang kedip ganda */
+    }
+    function blinkValue(now) {
+      if (state.blinkStart < 0 && now >= state.blinkAt) state.blinkStart = now;
+      if (state.blinkStart < 0) return 1;
+      var p = (now - state.blinkStart) / 230;
+      if (p >= 1) {
+        state.blinkStart = -1;
+        if (--state.blinksLeft > 0) { state.blinkAt = now + 160; }
+        else { scheduleBlink(now); }
+        return 1;
+      }
+      return 1 - Math.sin(p * Math.PI) * 0.94; /* tutup-buka halus */
+    }
+    function idleOffsets(t) {
+      var breathPhase = (Math.sin(t * (Math.PI * 2 / 3.6)) + 1) / 2;
+      return {
+        breath: breathPhase,
+        torsoTilt: Math.sin(t * 0.42 + 0.7) * 0.7,
+        headTilt: Math.sin(t * 0.37) * 2.1 + Math.sin(t * 0.93 + 1.3) * 0.8,
+        headY: -breathPhase * 1.4,
+        headX: Math.sin(t * 0.29 + 2.1) * 1.1,
+        armLeft: Math.sin(t * 0.85) * 2.4,
+        armRight: Math.sin(t * 0.85 + 0.9) * 2.4,   /* fase beda: tidak simetris */
+        forearmLeft: Math.sin(t * 0.85 + 0.5) * 2,
+        forearmRight: Math.sin(t * 0.85 + 1.4) * 2
+      };
+    }
+    function frame(now) {
+      if (!state.running) return;
+      state.raf = requestAnimationFrame(frame);
+      if (!state.visible || document.hidden) { state.last = now; return; }
+      var dt = Math.min(0.05, (now - state.last) / 1000 || 0.016);
+      state.last = now;
+      state.t += dt;
+      var t = state.t;
+      if (now >= state.pupilAt) { /* mata melirik kecil, tidak mekanis */
+        state.pupilTarget = { x: (Math.random() * 2 - 1) * 2.4, y: (Math.random() * 2 - 1) * 1.2 };
+        state.pupilAt = now + 1600 + Math.random() * 2600;
+      }
+      var target = JSON.parse(JSON.stringify(REST));
+      var idle = idleOffsets(t);
+      Object.keys(idle).forEach(function (k) {
+        target[k] = k === 'breath' ? idle[k] : target[k] + idle[k];
+      });
+      target.pupilX += state.pupilTarget.x;
+      target.pupilY += state.pupilTarget.y;
+      [state.expression, state.gesture ? state.gesture.offsets(t, now) : null]
+        .forEach(function (src) {
+          if (!src) return;
+          Object.keys(src).forEach(function (k) {
+            if (k === 'mouth') { Object.assign(target.mouth, src.mouth); }
+            else if (k === 'breath' || k === 'eyeWide' || k === 'cheek' || k === 'mouthO') { target[k] = src[k]; }
+            else { target[k] += src[k]; }
+          });
+        });
+      /* damping per parameter: kepala/lengan menyusul dengan kecepatan beda */
+      NUMERIC.forEach(function (k) {
+        var speed = (k.indexOf('arm') === 0 || k.indexOf('forearm') === 0) ? 7
+          : (k === 'breath' ? 10 : 5.5);
+        pose[k] += (target[k] - pose[k]) * Math.min(1, dt * speed);
+      });
+      Object.keys(target.mouth).forEach(function (k) {
+        pose.mouth[k] += (target.mouth[k] - pose.mouth[k]) * Math.min(1, dt * 9);
+      });
+      /* secondary motion kuncir: spring mengikuti kepala dengan lag */
+      [['pigL', 'pigtailLeft', 1], ['pigR', 'pigtailRight', -1]].forEach(function (cfg) {
+        var s = state[cfg[0]];
+        var goal = -pose.headTilt * 1.7 * cfg[2] + Math.sin(t * 1.7 + cfg[2]) * 1.6;
+        s.v += ((goal - s.x) * 42 - s.v * 7.5) * dt;  /* follow-through */
+        s.x += s.v * dt;
+        pose[cfg[1]] = s.x;
+      });
+      pose.eyeOpen = blinkValue(now);
+      apply();
+    }
+    function start() {
+      if (reduced || state.running) return;
+      state.running = true;
+      state.last = performance.now();
+      scheduleBlink(state.last);
+      state.raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      state.running = false;
+      cancelAnimationFrame(state.raf);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        state.visible = entries[0].isIntersecting;
+      }, { threshold: 0.05 }).observe(el);
+    }
     apply();
-    return { el: el, svg: el.querySelector('svg'), parts: parts, pose: pose, setPose: setPose, apply: apply };
+    start();
+    return {
+      el: el, svg: el.querySelector('svg'), parts: parts, pose: pose,
+      setPose: setPose, apply: apply, start: start, stop: stop,
+      _state: state, reducedMotion: reduced
+    };
   }
 
   function mount(el) {
